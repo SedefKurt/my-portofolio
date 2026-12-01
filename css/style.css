@@ -757,168 +757,193 @@ button:focus-visible {
     }
 }
 
+
 /* =========================================
-   SEDEF WEB - BOOKING FORM
+   18. BOOKING FORM
+   Matching the Sedef Web dark & beige design
 ========================================= */
 
 .booking-form-wrapper {
-    width: 100%;
-    max-width: 850px;
-    margin: 60px auto;
-    padding: 45px;
-    background: #ffffff;
-    border: 1px solid #e8e2d8;
-    border-radius: 12px;
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+    width: min(1000px, 88%);
+    margin: 100px auto;
+    padding: 55px;
+    background: #151513;
+    border: 1px solid rgba(215, 189, 152, 0.25);
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.booking-form-wrapper .subtitle {
+    color: #d7bd98;
 }
 
 .booking-form-wrapper h2 {
-    margin-bottom: 15px;
-    color: #1c1c1c;
+    color: #f7f5f0;
     font-family: "Playfair Display", serif;
-    font-size: clamp(28px, 4vw, 38px);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.booking-form-wrapper > p:not(.subtitle) {
+    max-width: 720px;
+    color: #aaa69e;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.booking-form-wrapper .booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+}
+
+.booking-form-wrapper .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    min-width: 0;
+}
+
+.booking-form-wrapper .form-group label {
+    display: block;
+    color: #f7f5f0;
+    font-size: 14px;
     font-weight: 500;
 }
 
-.booking-form-wrapper > p {
-    margin-bottom: 30px;
-    color: #77716a;
-    line-height: 1.7;
-}
-
-.booking-form {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-}
-
-.form-group label {
-    color: #292929;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
+.booking-form-wrapper .form-group input:not([type="checkbox"]),
+.booking-form-wrapper .form-group select,
+.booking-form-wrapper .form-group textarea {
+    display: block;
     width: 100%;
     min-width: 0;
+    min-height: 50px;
     padding: 14px 15px;
-    border: 1px solid #ded8ce;
-    border-radius: 6px;
-    background: #faf9f6;
-    color: #252525;
+    border: 1px solid rgba(215, 189, 152, 0.3);
+    border-radius: 7px;
+    background: #0c0c0b;
+    color: #f7f5f0;
     font-family: "Inter", sans-serif;
     font-size: 14px;
-    transition: border-color 0.25s ease,
-                box-shadow 0.25s ease;
 }
 
-.form-group input,
-.form-group select {
-    min-height: 50px;
-}
-
-.form-group textarea {
-    min-height: 130px;
+.booking-form-wrapper .form-group textarea {
+    min-height: 140px;
     resize: vertical;
 }
 
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
+.booking-form-wrapper .form-group input::placeholder,
+.booking-form-wrapper .form-group textarea::placeholder {
+    color: #858078;
+}
+
+.booking-form-wrapper .form-group input:focus,
+.booking-form-wrapper .form-group select:focus,
+.booking-form-wrapper .form-group textarea:focus {
     outline: none;
-    border-color: #9c8b73;
-    box-shadow: 0 0 0 3px rgba(156, 139, 115, 0.12);
+    border-color: #d7bd98;
+    box-shadow: 0 0 0 3px rgba(215, 189, 152, 0.12);
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-    color: #aaa39a;
-}
-
-.form-group-full {
+.booking-form-wrapper .form-group-full {
     grid-column: 1 / -1;
 }
 
-.form-consent {
-    grid-column: 1 / -1;
+.booking-form-wrapper .form-consent {
     display: flex;
+    flex-direction: row;
     align-items: flex-start;
     gap: 10px;
-    color: #6f6a63;
+    color: #c9c4ba;
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
-.form-consent input {
-    width: 16px;
-    height: 16px;
-    margin-top: 3px;
-    accent-color: #292929;
+.booking-form-wrapper .form-consent input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 4px;
+    accent-color: #d7bd98;
     flex-shrink: 0;
 }
 
-.booking-submit {
-    grid-column: 1 / -1;
-    width: 100%;
+.booking-form-wrapper .booking-submit {
+    width: fit-content;
     min-height: 54px;
-    padding: 15px 25px;
-    border: 1px solid #1c1c1c;
-    border-radius: 5px;
-    background: #1c1c1c;
-    color: #ffffff;
-    font-family: "Inter", sans-serif;
+    padding: 15px 30px;
+    background: #d7bd98;
+    color: #171512;
+    border: 1px solid #d7bd98;
+    border-radius: 50px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.3s ease,
-                color 0.3s ease,
-                transform 0.3s ease;
+    transition: 0.3s ease;
 }
 
-.booking-submit:hover {
-    background: #e9e3d9;
-    color: #1c1c1c;
+.booking-form-wrapper .booking-submit:hover {
+    background: #ead9bd;
     transform: translateY(-2px);
 }
 
-.form-message {
+.booking-form-wrapper .form-note {
     grid-column: 1 / -1;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #aaa69e;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 0;
 }
 
-/* MOBILE */
+
+/* 19. BOOKING FORM - MOBILE */
 
 @media (max-width: 650px) {
+
     .booking-form-wrapper {
-        margin: 35px auto;
-        padding: 25px 18px;
+        width: 90%;
+        margin: 65px auto;
+        padding: 30px 20px;
     }
 
-    .booking-form {
+    .booking-form-wrapper .booking-form {
         grid-template-columns: 1fr;
-        gap: 19px;
+        gap: 20px;
     }
 
-    .form-group-full,
-    .form-consent,
-    .booking-submit,
-    .form-message {
+    .booking-form-wrapper .form-group-full {
         grid-column: 1;
     }
 
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-        font-size: 16px;
+    .booking-form-wrapper .booking-submit {
+        width: 100%;
     }
+}
+
+
+
+/* FIX: Make the date calendar icon visible */
+
+.booking-form-wrapper input[type="date"] {
+    -webkit-appearance: auto !important;
+    appearance: auto !important;
+    display: block;
+    width: 100%;
+    min-height: 52px;
+    cursor: pointer;
+    color-scheme: light;
+}
+
+.booking-form-wrapper input[type="date"]::-webkit-calendar-picker-indicator {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer;
+    width: 22px;
+    height: 22px;
+    padding: 2px;
+    filter: none;
 }

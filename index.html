@@ -694,5 +694,30 @@
 
 <script src="js/script.js"></script>
 
+<script>
+    // Set today's date as the earliest selectable date.
+    const appointmentDate = document.getElementById("appointment-date");
+
+    if (appointmentDate) {
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        appointmentDate.min = localToday;
+
+        // Open the browser's native calendar when the field is clicked.
+        appointmentDate.addEventListener("click", function () {
+            if (typeof this.showPicker === "function") {
+                try {
+                    this.showPicker();
+                } catch (error) {
+                    // The browser may already have opened the date picker.
+                }
+            }
+        });
+    }
+</script>
+
 </body>
 </html>
