@@ -756,3 +756,169 @@ button:focus-visible {
         animation-duration: 0.01ms !important;
     }
 }
+
+/* =========================================
+   SEDEF WEB - BOOKING FORM
+========================================= */
+
+.booking-form-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 45px;
+    background: #ffffff;
+    border: 1px solid #e8e2d8;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+}
+
+.booking-form-wrapper h2 {
+    margin-bottom: 15px;
+    color: #1c1c1c;
+    font-family: "Playfair Display", serif;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 500;
+}
+
+.booking-form-wrapper > p {
+    margin-bottom: 30px;
+    color: #77716a;
+    line-height: 1.7;
+}
+
+.booking-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    color: #292929;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 15px;
+    border: 1px solid #ded8ce;
+    border-radius: 6px;
+    background: #faf9f6;
+    color: #252525;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    transition: border-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 50px;
+}
+
+.form-group textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #9c8b73;
+    box-shadow: 0 0 0 3px rgba(156, 139, 115, 0.12);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #aaa39a;
+}
+
+.form-group-full {
+    grid-column: 1 / -1;
+}
+
+.form-consent {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #6f6a63;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.form-consent input {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    accent-color: #292929;
+    flex-shrink: 0;
+}
+
+.booking-submit {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 54px;
+    padding: 15px 25px;
+    border: 1px solid #1c1c1c;
+    border-radius: 5px;
+    background: #1c1c1c;
+    color: #ffffff;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.booking-submit:hover {
+    background: #e9e3d9;
+    color: #1c1c1c;
+    transform: translateY(-2px);
+}
+
+.form-message {
+    grid-column: 1 / -1;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .booking-form-wrapper {
+        margin: 35px auto;
+        padding: 25px 18px;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+        gap: 19px;
+    }
+
+    .form-group-full,
+    .form-consent,
+    .booking-submit,
+    .form-message {
+        grid-column: 1;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        font-size: 16px;
+    }
+}

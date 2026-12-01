@@ -324,10 +324,125 @@ if (languageButton) {
     languageButton.addEventListener("click", () => {
         const nextLanguage = currentLanguage === "el" ? "en" : "el";
         changeLanguage(nextLanguage);
+        updateBookingFormLanguage(nextLanguage);
     });
 }
 
 // 6. INITIAL LANGUAGE
 changeLanguage("el");
 
-console.log("Sedef Web website is ready!");
+// 7. BOOKING FORM TRANSLATIONS
+const bookingTranslations = {
+    el: {
+        title: "Κλείσε το δωρεάν ραντεβού σου",
+        intro: "Συμπλήρωσε τα στοιχεία σου και την ημέρα και ώρα που σε εξυπηρετεί. Θα επικοινωνήσω μαζί σου για επιβεβαίωση.",
+        labels: [
+            "Ονοματεπώνυμο", "Email", "Τηλέφωνο", "Όνομα επιχείρησης",
+            "Τι είδους ιστοσελίδα χρειάζεσαι;", "Προτιμώμενη ημερομηνία",
+            "Προτιμώμενη ώρα", "Πες μου λίγα περισσότερα για το project σου"
+        ],
+        consent: "Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου για την επικοινωνία σχετικά με το αίτημά μου.",
+        button: "Αποστολή αιτήματος ραντεβού",
+        note: "Το ραντεβού δεν οριστικοποιείται μέχρι να λάβεις επιβεβαίωση.",
+        options: {
+            "": "Επίλεξε μία επιλογή",
+            website: "Επαγγελματική ιστοσελίδα",
+            ecommerce: "Ηλεκτρονικό κατάστημα",
+            booking: "Ιστοσελίδα με κρατήσεις",
+            other: "Κάτι άλλο"
+        }
+    },
+    en: {
+        title: "Book your free consultation",
+        intro: "Fill in your details and your preferred date and time. I will contact you to confirm the appointment.",
+        labels: [
+            "Full name", "Email", "Phone", "Business name",
+            "What type of website do you need?", "Preferred date",
+            "Preferred time", "Tell me a little more about your project"
+        ],
+        consent: "I agree to have my details used to contact me about my request.",
+        button: "Send appointment request",
+        note: "Your appointment is not confirmed until you receive a confirmation.",
+        options: {
+            "": "Choose an option",
+            website: "Professional website",
+            ecommerce: "Online store",
+            booking: "Booking website",
+            other: "Something else"
+        }
+    }
+};
+
+// 8. UPDATE THE BOOKING FORM LANGUAGE
+function updateBookingFormLanguage(language) {
+    const form = document.querySelector("[data-booking-form]");
+    if (!form) return;
+
+    const t = bookingTranslations[language];
+    if (!t) return;
+
+    const wrapper = form.closest(".booking-form-wrapper");
+
+    if (wrapper) {
+        const heading = wrapper.querySelector("h2");
+        const intro = wrapper.querySelector(":scope > p");
+        const note = wrapper.querySelector(".form-note, [data-booking-note]");
+
+        if (heading) heading.textContent = t.title;
+        if (intro) intro.textContent = t.intro;
+        if (note) note.textContent = t.note;
+    }
+
+    const labels = form.querySelectorAll(".form-group label");
+    labels.forEach((label, index) => {
+        if (t.labels[index]) label.textContent = t.labels[index];
+    });
+
+    const consentLabel = form.querySelector(".form-consent");
+    if (consentLabel) {
+        const textNode = Array.from(consentLabel.childNodes).find(
+            node => node.nodeType === Node.TEXT_NODE
+        );
+        if (textNode) textNode.textContent = " " + t.consent;
+    }
+
+    const submitButton = form.querySelector(
+        'button[type="submit"], input[type="submit"]'
+    );
+
+    if (submitButton) {
+        if (submitButton.tagName === "INPUT") {
+            submitButton.value = t.button;
+        } else {
+            submitButton.textContent = t.button;
+        }
+    }
+
+    const select = form.querySelector("select");
+    if (select) {
+        Array.from(select.options).forEach(option => {
+            if (Object.prototype.hasOwnProperty.call(t.options, option.value)) {
+                option.textContent = t.options[option.value];
+            }
+        });
+    }
+}
+
+// 9. PREVENT SELECTING A DATE IN THE PAST
+const appointmentDate = document.querySelector(
+    '#appointment-form input[type="date"]'
+);
+
+if (appointmentDate) {
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().split("T")[0];
+
+    appointmentDate.min = localDate;
+}
+
+// Apply Greek to the booking form when the page first opens.
+updateBookingFormLanguage("el");
+
+console.log("Sedef Web website and booking form are ready!");
